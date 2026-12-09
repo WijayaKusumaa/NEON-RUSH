@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#081220" />
+  <meta name="author" content="Wijaya Kusuma" />
+  <title>DRAG RACE BYPASS JUANDA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <header class="top-hud">
+      <div class="stat">
+        <small>SCORE</small>
+        <b id="score" class="gold">1250</b>
+      </div>
+      <div class="stat">
+        <small>TIME</small>
+        <b id="time">00:45</b>
+      </div>
+      <div class="stat">
+        <small>LAP</small>
+        <b id="lap" class="gold">1 / ∞</b>
+      </div>
+      <button class="pause-btn" id="pauseBtn" aria-label="Pause game">
+        <i></i><i></i>
+      </button>
+    </header>
+
+    <section class="track-wrap" id="trackWrap">
+      <canvas id="game" aria-label="Drag Race Bypass Juanda"></canvas>
+
+      <div class="studio-badge" aria-label="J Studio">
+        <svg viewBox="0 0 32 32" class="studio-icon" aria-hidden="true">
+          <defs>
+            <linearGradient id="jGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffd447"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#0b1a30" stroke="url(#jGrad)" stroke-width="2.2"/>
+          <path d="M19 8v10.5c0 3.3-2.1 5.5-5.5 5.5-2.5 0-4.4-1.2-5.2-3.2l2.9-1.4c.4.9 1.1 1.5 2.1 1.5 1.4 0 2.2-.9 2.2-2.6V8H19z" fill="url(#jGrad)"/>
+        </svg>
+        <span>J STUDIO</span>
+      </div>
+
+      <div class="overlay intro" id="overlay">
+        <div class="overlay-card">
+          <div class="eyebrow">ARCADE HIGHWAY</div>
+          <h1 id="overlayTitle">DRAG RACE<br/><span>BYPASS JUANDA</span></h1>
+          <p id="overlayText">Hindari traffic, kumpulkan koin emas, dan gunakan Nitro untuk menyalip!</p>
+          <button class="primary-btn" id="startBtn">START RACE <span>→</span></button>
+          <small class="control-hint">Geser layar / ← → untuk belok · Tahan NITRO / SPACE untuk boost</small>
+        </div>
+      </div>
+
+      <div class="toast" id="toast">+250 COINS</div>
+    </section>
+
+    <footer class="bottom-hud">
+      <button class="side-box nitro-box" id="nitroBtn" type="button" aria-label="Nitro Boost">
+        <div class="hud-label">NITRO</div>
+        <div class="boot" id="boot">
+          <svg viewBox="0 0 100 56" class="boot-dim"><use href="#bootShape"/></svg>
+          <svg viewBox="0 0 100 56" class="boot-lit" id="bootLit"><use href="#bootShape"/></svg>
+        </div>
+      </button>
+
+      <div class="gauge">
+        <svg id="gaugeSvg" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      </div>
+
+      <div class="side-box position-box">
+        <div class="hud-label">POSITION</div>
+        <strong id="position">3 <small>/ 6</small></strong>
+      </div>
+    </footer>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none">
+    <defs>
+      <linearGradient id="bootG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#47b4ff"/>
+        <stop offset="1" stop-color="#0d42d9"/>
+      </linearGradient>
+      <g id="bootShape">
+        <path d="M5 46 L11 11 Q12 6 18 6 L33 6 Q37 6 39 11 L45 22 Q50 27 62 30 Q82 34 94 44 L95 50 L5 50 Z" fill="url(#bootG)" stroke="#9be0ff" stroke-width="1.6"/>
+        <path d="M5 44 L95 44" stroke="#e4f6ff" stroke-width="3"/>
+        <path d="M62 15c-6 7-1 12-5 17 7-1 9-7 7-11 4 3 6 8 3 12 6-3 8-10 1-18 0 3-2 5-4 5 0-2-1-4-2-5z" fill="#eef9ff" opacity=".95"/>
+        <path d="M22 15h12M20 21h14" stroke="#d4eeff" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
